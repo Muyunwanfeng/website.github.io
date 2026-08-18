@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muyun Wanfeng Technology Co., Ltd.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #1b2838;
+      color: #d1d1d1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-games {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 6px;
+      padding: 6px;
+      z-index: 0;
+    }
+
+    .bg-games .card {
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .bg-games .card span {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.95);
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+      z-index: 1;
+      line-height: 1.2;
+    }
+
+    .bg-games .card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      z-index: 0;
+    }
+
+    .card:nth-child(1)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg"); }
+    .card:nth-child(2)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg"); }
+    .card:nth-child(3)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/440/header.jpg"); }
+    .card:nth-child(4)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg"); }
+    .card:nth-child(5)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/1172470/header.jpg"); }
+    .card:nth-child(6)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/230410/header.jpg"); }
+    .card:nth-child(7)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/1085660/header.jpg"); }
+    .card:nth-child(8)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/1599340/header.jpg"); }
+    .card:nth-child(9)  { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/238960/header.jpg"); }
+    .card:nth-child(10) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/1097150/header.jpg"); }
+    .card:nth-child(11) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/1203220/header.jpg"); }
+    .card:nth-child(12) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/381210/header.jpg"); }
+    .card:nth-child(13) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/304930/header.jpg"); }
+    .card:nth-child(14) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/236390/header.jpg"); }
+    .card:nth-child(15) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/552990/header.jpg"); }
+    .card:nth-child(16) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/291550/header.jpg"); }
+    .card:nth-child(17) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/1143210/header.jpg"); }
+    .card:nth-child(18) { background-image: url("https://cdn.akamai.steamstatic.com/steam/apps/227300/header.jpg"); }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(27,40,56,0.5) 0%, rgba(27,40,56,0.8) 100%);
+      z-index: 1;
+    }
+
+    .wrapper {
+      max-width: 600px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 12px;
+      padding: 40px 30px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      color: #ffffff;
+    }
+
+    h1 span.sub {
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 4px;
+    }
+
+    .intro {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #cccccc;
+      margin-bottom: 36px;
+    }
+
+    .contact {
+      font-size: 0.95rem;
+      color: #cccccc;
+      margin-bottom: 36px;
+    }
+
+    .contact a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      font-size: 0.82rem;
+      color: #999999;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-games">
+    <div class="card"><span>Counter-Strike 2</span></div>
+    <div class="card"><span>Dota 2</span></div>
+    <div class="card"><span>Team Fortress 2</span></div>
+    <div class="card"><span>PUBG</span></div>
+    <div class="card"><span>Apex Legends</span></div>
+    <div class="card"><span>Warframe</span></div>
+    <div class="card"><span>Destiny 2</span></div>
+    <div class="card"><span>Lost Ark</span></div>
+    <div class="card"><span>Path of Exile</span></div>
+    <div class="card"><span>Fall Guys</span></div>
+    <div class="card"><span>NARAKA</span></div>
+    <div class="card"><span>Dead by Daylight</span></div>
+    <div class="card"><span>Unturned</span></div>
+    <div class="card"><span>War Thunder</span></div>
+    <div class="card"><span>World of Warships</span></div>
+    <div class="card"><span>Brawlhalla</span></div>
+    <div class="card"><span>CRSED</span></div>
+    <div class="card"><span>Euro Truck Simulator 2</span></div>
+  </div>
+  <div class="overlay"></div>
+  <div class="wrapper">
+    <h1><span>Muyun Wanfeng</span><br><span class="sub">Technology Co., Ltd.</span></h1>
+    <p class="intro">
+      We specialize in global game key distribution, offering legitimate, affordable, and instantly delivered game activation keys to players worldwide.
+    </p>
+    <p class="contact">
+      Contact us: <a href="mailto:Business@muyunwanfeng.com">Business@muyunwanfeng.com</a>
+    </p>
+    <footer>&copy; 2026 Muyun Wanfeng Technology Co., Ltd. All rights reserved.</footer>
+  </div>
+</body>
+</html>
